@@ -1,2 +1,12 @@
-.venv/*
-.pytest_cache/*
+# Virtual environments
+.venv/
+
+# Pytest cache
+.pytest_cache/
+
+# Python bytecode/cache
+__pycache__/
+*.py[cod]
+
+# Local environment files
+.env

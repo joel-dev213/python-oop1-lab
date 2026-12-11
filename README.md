@@ -1,146 +1,124 @@
-# Object Oriented Programming Lab - Bookstore 
+# Bookstore OOP Lab
 
-This scenario should encompass all of the topics provided in the module. Now that you’ve delved into creating a new class in Python it is now time to practice this concept.
+A small Python project that models bookstore items using object-oriented programming. It includes two classes:
 
-## The Scenario
+- `Book`: represents a book with a title and a validated page count.
+- `Coffee`: represents a coffee order with a validated size and a price that can be tipped.
 
-You are tasked with building two different classes to aid with representing and modeling a bookstore. First will be a book object to allow for reading an online book and the second will be a coffee object as another object carried by the store. Both objects will have several attributes and functions to be called. 
+## Description
 
-## Tools & Resources
+This project demonstrates core Python OOP concepts:
 
-* [GitHub Repo](https://github.com/learn-co-curriculum/python-oop1-lab)
-* [Python Classes](https://docs.python.org/3/tutorial/classes.html)
+- Defining classes with `__init__`
+- Using properties (`@property` and setters) for validation
+- Encapsulating behavior with instance methods
 
-## Instructions
+### Features
 
-### Set Up
+**Book (`lib/book.py`)**
+- Stores a `title` and `page_count`.
+- Validates `page_count`: only integer values are accepted.
+- Prints `page_count must be an integer` when an invalid page count is assigned.
+- `turn_page()` prints `Flipping the page...wow, you read fast!`.
 
-Before we begin coding, let's complete the initial setup for this lesson: 
+**Coffee (`lib/coffee.py`)**
+- Stores a `size` and `price`.
+- Validates `size`: accepted values are `Small`, `Medium`, or `Large`.
+- Prints `size must be Small, Medium, or Large` when an invalid size is assigned.
+- `tip()` prints `This coffee is great, here’s a tip!` and increases the price by 1.
 
-* Part 1: Fork and Clone- For this lesson, you will need the previously linked GitHub Repo:
-  * Go to the provided GitHub repository link.
-  * Fork the repository to your GitHub account.
-  * Clone the forked repository to your local machine.
-* Part 2: Open and Run File
-  * Open the project in VSCode.
-  * Run `pipenv install` to install all necessary dependencies.
-  * Run `pipenv shell` to enter the virtual environment.
+## Visuals
 
-This lab is test-driven. You will write your code in `lib/book.py` and
-`lib/coffee.py`. Run the tests and work your way through the test errors one by
-one until you get everything passing.
+Passing test run:
 
-You're also encouraged to look at the test files to see what the tests are
-expecting to be able to do with your classes. These tests won't force you to
-use everything that you've learned in this module- feel free to add any
-features that might be useful!
+![Pytest results showing all tests passing](images/tests-passing.png)
 
-Note that there are separate test files for the two classes inside the `testing`
-folder. If you'd like to run the tests separately for the two classes, you can
-specify which test file to run:
+## Installation
 
-```console
-$ pytest -x testing/book_test.py
+1. Clone the repository:
+
+   ```bash
+   git clone git@github.com:joel-dev213/python-oop1-lab.git
+   cd python-oop1-lab
+   ```
+
+2. Install dependencies with Pipenv:
+
+   ```bash
+   pipenv install
+   pipenv shell
+   ```
+
+> This project was developed with the dependencies listed in `Pipfile` (including `pytest`).
+
+## Usage
+
+### Book
+
+```python
+from lib.book import Book
+
+book = Book("And Then There Were None", 272)
+print(book.title)       # And Then There Were None
+print(book.page_count)  # 272
+
+book.turn_page()        # Flipping the page...wow, you read fast!
+
+book.page_count = "not an integer"
+# prints: page_count must be an integer
 ```
 
-or:
+### Coffee
 
-```console
-$ pytest -x testing/coffee_test.py
+```python
+from lib.coffee import Coffee
+
+coffee = Coffee(size="Large", price=3.50)
+print(coffee.size)   # Large
+print(coffee.price)  # 3.5
+
+coffee.tip()
+# prints: This coffee is great, here’s a tip!
+print(coffee.price)  # 4.5
+
+coffee.size = "Venti"
+# prints: size must be Small, Medium, or Large
 ```
 
-Remember that the optional `-x` flag makes your tests stop after the first
-failure - this setting is ideal for test-driven development!
+## Running Tests
 
-### Task 1: Define the Problem
+Run the full test suite:
 
-Build a model for a book and a coffee
-<br />
-As a user, one should be able to:
-* Build a book object
-* Build a coffee object
-* Call to turn a book page
-* Call to tip for the coffee
+```bash
+pytest -v
+```
 
-### Task 2: Determine the Design
+Or run each class's tests separately:
 
-Book
-* Attributes:
-  * title
-  * page_Count
-* Methods:
-  * turn_page()
-Coffee
-* Attributes:
-  * size
-  * price
-* Methods:
-  * tip()
+```bash
+pytest -x testing/book_test.py
+pytest -x testing/coffee_test.py
+```
 
-### Task 3: Develop, Test, and Refine the Code
+## Support
 
-#### Step 1: Feature Branch and Book Class
+If you run into issues, open an issue in this repository with details about the problem and how to reproduce it.
 
-* Create Feature Branch
+## Contributing
 
-* Create Book class:
-  * __init__:
-    * title
-      * Require user to input
-    * page_count
-      * Require user to input
-* Properties:
-  * page_count:
-    * Ensure it is an integer
-    * if not print “page_count must be an integer”
-* Methods:
-  * turn_page():
-    * Will print “Flipping the page...wow, you read fast!”
+Contributions are welcome for learning and improvement purposes.
 
-#### Step 2: Create Coffee Class & Push Feature Branch and Merge
+1. Create a feature branch.
+2. Make your changes and add/update tests as needed.
+3. Ensure all tests pass.
+4. Open a pull request with a clear description of the change.
 
-* __init__:
-  * size
-    * Require user to input
-  * price
-    * Require user to input
-* Properties:
-  * Size
-    * Ensure size is either Small, Medium, or Large
-    * If not print “size must be Small, Medium, or Large”
-* Methods:
-  * tip():
-    * Will print “This coffee is great, here’s a tip!”
-    * Will increase price by 1 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for additional guidelines.
 
-#### Step 3: Push Feature Branch and Merge
+## License
 
-* Push feature branch and open a PR on GitHub
-* Merge to main
+This project is available under the terms in [LICENSE.md](LICENSE.md).
 
-### Task 4: Document and Maintain
+## Project Status
 
-Best Practice documentation steps:
-* Add comments to code to explain purpose and logic. This clarifies intent / functionality of code to other developers
-* Add screenshot of completed work included in Markdown in README.
-* Update README text to reflect the functionality of the application following https://makeareadme.com.
-* Delete any stale branches on GitHub
-* Remove unnecessary/commented out code
-* If needed, update git ignore to remove sensitive data 
-
-## Save your work and push to GitHub
-
-Before you submit your solution, you need to save your progress with git.
-1. Add your changes to the staging area by executing git add .
-2. Create a commit by executing git commit -m "Your commit message"
-3. Push your commits to GitHub by executing git push origin main or git push origin master , depending on the name of your branch (use git branch to check on which branch you are).
-
-## Submission and Grading Criteria
-
-1. Use the rubric in Canvas as a guide for how this lab is graded.
-2. Your submission will be automatically scored in CodeGrade, using the most recent commit. Remember to make sure you have pushed your commit to GitHub before submitting your assignment. 
-3. You can review your submission in CodeGrade and see your final score in your Canvas gradebook.
-4. When you are ready to submit, click the ***Load Lab: Object Oriented Programming (OOP)- Part 1- Bookstore*** button in Canvas to launch CodeGrade.
-  * Click on + Create Submission. Connect your repository for this lab.
-  * For additional information on submitting assignments in CodeGrade: [Getting Started in Canvas](https://help.codegrade.com/for-students/getting-started/getting-started-in-canvas)
-
+Completed lab: `Book` and `Coffee` classes are implemented, validated, and passing the provided test suite.
